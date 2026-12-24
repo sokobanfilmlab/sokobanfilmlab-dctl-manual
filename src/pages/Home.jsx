@@ -1,20 +1,21 @@
 import { useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import Navbar from '../components/Navbar.jsx'
+import TrademarkNote from '../components/TrademarkNote.jsx'
 
 // ── 新增 Engine 時，在這裡加一筆 ─────────────────────────
 const PRODUCTS = [
   {
-    path: '/omni-log-engine',
-    name: 'OMNI LOG ENGINE',
-    nameColor: '#FF8200',
-    accentLeft: '#FF8200',
+    path: '/omni-vue-bridge',
+    name: 'OMNI VUE BRIDGE',
+    nameColor: '#5B9CF5',
+    accentLeft: '#5B9CF5',
     tag: 'DCTL · DaVinci Resolve Studio',
-    tagColor: '#FF8200',
-    version: 'v4.0.1',
-    desc: 'A high-precision Log normalisation engine utilising advanced floating-point maths. It ensures your sensor\'s dynamic range remains intact, creating a solid core for cinematic colour grading.',
-    zh: '高精度 Log 正規化引擎，採用浮點運算數學映射，確保攝影機動態範圍完整保留，建立堅實的調光核心基礎。',
-    includes: ['POP', 'FILMIC', 'NANO'],
+    tagColor: '#5B9CF5',
+    version: 'v1.0',
+    desc: 'A DCTL for sRGB and Rec.709 footage. The BRIDGE reads the image and remaps it into a working image with more latitude, so highlights and shadows respond more gently to the grade that follows.',
+    zh: '專為 sRGB／Rec.709 素材設計的 DCTL。BRIDGE 讀取畫面後，重新映射為寬容度更大的工作畫面，讓高光與暗部在後續調光時反應更柔順。',
+    includes: ['sRGB / Rec.709'],
     platforms: ['Windows', 'macOS', 'iPadOS'],
   },
   // ── 複製以上物件來新增 Engine ────────────────────────────
@@ -36,8 +37,11 @@ const PRODUCTS = [
 // ── 購買入口 ─────────────────────────────────────────
 const BUY_LINKS = [
   { en: 'Taiwan',        zh: '台灣用戶', store: 'Portaly', href: 'https://portaly.cc/sokobanfilmlab' },
-  { en: 'International', zh: '國際用戶', store: 'Gumroad', href: 'https://sokobanfilmlab.gumroad.com/l/omnilogengine' },
+  { en: 'International', zh: '國際用戶', store: 'Gumroad', href: 'https://haefilmcube.gumroad.com/l/omnivuebridge' },
 ]
+
+/* 頁尾月份：上線前確認 */
+const MANUAL_MONTH = 'December 2026'
 
 const C = {
   bg: '#000000', surf: '#0d0d0d', border: '#1e1e1e', border2: '#2a2a2a',
@@ -48,8 +52,8 @@ export default function Home() {
   const navigate = useNavigate()
 
   useEffect(() => {
-    document.title = 'Sokoban Film Lab｜DaVinci Resolve DCTL 調光工具手冊'
-    document.querySelector('meta[name="description"]')?.setAttribute('content', 'Sokoban Film Lab 調光工具手冊站。DaVinci Resolve DCTL 調光引擎的安裝、參數說明與工作流程，目前收錄 OMNI LOG ENGINE。')
+    document.title = 'HAE FILM CUBE｜DaVinci Resolve DCTL 調光工具手冊'
+    document.querySelector('meta[name="description"]')?.setAttribute('content', 'HAE FILM CUBE 調光工具手冊站。DaVinci Resolve DCTL 調光工具的安裝、參數說明與工作流程，目前收錄 OMNI VUE BRIDGE。')
   }, [])
 
   return (
@@ -62,7 +66,7 @@ export default function Home() {
         .product-card .go-arrow { transition: transform 0.2s, background 0.2s, color 0.2s; }
         .product-card:hover .go-arrow { transform: translateX(5px); background: #00B2A9; color: #000 !important; }
         .buy-link { transition: border-color 0.2s, transform 0.2s, background 0.2s; text-decoration: none; }
-        .buy-link:hover { transform: translateY(-3px); border-color: #FF8200 !important; background: #101010 !important; }
+        .buy-link:hover { transform: translateY(-3px); border-color: #5B9CF5 !important; background: #101010 !important; }
         .buy-link .buy-arrow { transition: transform 0.2s, background 0.2s, color 0.2s; }
         .buy-link:hover .buy-arrow { transform: translateX(5px); background: #00B2A9; color: #000 !important; }
       `}</style>
@@ -86,7 +90,7 @@ export default function Home() {
             fontSize: 'clamp(32px,6vw,60px)', fontWeight: 900,
             color: C.textHi, textTransform: 'uppercase',
             letterSpacing: '0.02em', lineHeight: 1.0, marginBottom: 6,
-          }}>Sokoban Film Lab</h1>
+          }}>HAE FILM CUBE</h1>
           <div style={{
             fontFamily: "'Rubik',sans-serif",
             fontSize: 'clamp(16px,2.5vw,22px)', fontWeight: 400,
@@ -104,14 +108,14 @@ export default function Home() {
         <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
           {PRODUCTS.map(p => (
             <div
-              key={p.path}
-              className="product-card"
-              role="button"
-              tabIndex={0}
-              onClick={() => navigate(p.path)}
-              onKeyDown={(e) => {
+              key={p.name}
+              className={p.path ? 'product-card' : undefined}
+              role={p.path ? 'button' : undefined}
+              tabIndex={p.path ? 0 : undefined}
+              onClick={p.path ? () => navigate(p.path) : undefined}
+              onKeyDown={p.path ? (e) => {
                 if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); navigate(p.path) }
-              }}
+              } : undefined}
               style={{
                 '--ac': p.accentLeft,
                 background: C.surf,
@@ -166,24 +170,24 @@ export default function Home() {
               </div>
               </div>
 
-              <div className="go-arrow" aria-hidden="true" style={{
+              {p.path && <div className="go-arrow" aria-hidden="true" style={{
                 width: 56, height: 56, borderRadius: '50%',
                 border: '2px solid #00B2A9',
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
                 fontFamily: "'DM Mono',monospace", fontSize: 26, fontWeight: 500,
                 color: '#00B2A9', flexShrink: 0, lineHeight: 1,
-              }}>→</div>
+              }}>→</div>}
             </div>
           ))}
         </div>
 
-        {/* Get the Engine */}
+        {/* Get the BRIDGE */}
         <div style={{ marginTop: 56 }}>
           <span style={{
             display: 'inline-block', border: '1px solid #2a2a2a', color: '#555',
             fontSize: 10, fontFamily: "'DM Mono',monospace", letterSpacing: '0.13em',
             padding: '2px 8px', borderRadius: 3, marginBottom: 14,
-          }}>GET THE ENGINE</span>
+          }}>GET THE BRIDGE</span>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(260px,1fr))', gap: 14 }}>
             {BUY_LINKS.map(b => (
               <a
@@ -195,8 +199,8 @@ export default function Home() {
                 style={{
                   display: 'flex', alignItems: 'center', gap: 16,
                   background: C.surf,
-                  border: '1px solid #FF820044',
-                  borderLeft: '3px solid #FF8200',
+                  border: '1px solid #5B9CF544',
+                  borderLeft: '3px solid #5B9CF5',
                   borderRadius: 8, padding: '20px 24px',
                 }}
               >
@@ -208,7 +212,7 @@ export default function Home() {
                     }}>{b.en}</span>
                     <span style={{ fontFamily: "'Rubik','Noto Sans TC',sans-serif", fontSize: 14, color: C.textZh }}>｜{b.zh}</span>
                   </div>
-                  <div style={{ fontFamily: "'DM Mono',monospace", fontSize: 11, color: '#FF8200', letterSpacing: '0.1em' }}>
+                  <div style={{ fontFamily: "'DM Mono',monospace", fontSize: 11, color: '#5B9CF5', letterSpacing: '0.1em' }}>
                     {b.store}
                   </div>
                 </div>
@@ -227,8 +231,9 @@ export default function Home() {
         {/* Footer */}
         <div style={{ borderTop: '1px solid #1e1e1e', marginTop: 56, paddingTop: 24 }}>
           <div style={{ fontFamily: "'DM Mono',monospace", fontSize: 11, color: '#333' }}>
-            User Manual · November 2026
+            User Manual · {MANUAL_MONTH}
           </div>
+          <TrademarkNote />
         </div>
       </main>
     </div>

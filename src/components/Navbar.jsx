@@ -1,19 +1,8 @@
 import { useNavigate, useLocation } from 'react-router-dom'
 
-// ── 新增 Engine 時，在這裡加一筆 ─────────────────────────
+// ── 新增產品時，在這裡加一筆 ─────────────────────────
 const PRODUCTS = [
-  {
-    path: '/omni-log-engine',
-    label: 'OMNI LOG ENGINE',
-    tag: 'DCTL',
-    color: '#F5A623',
-  },
-  // {
-  //   path: '/engine-2',
-  //   label: 'Engine 2 Name',
-  //   tag: 'DCTL',
-  //   color: '#4DBFBF',
-  // },
+  { path: '/omni-vue-bridge', label: 'OMNI VUE BRIDGE', color: '#5B9CF5' },
 ]
 
 export default function Navbar({ manualLabel }) {
@@ -22,30 +11,37 @@ export default function Navbar({ manualLabel }) {
   const isHome = location.pathname === '/'
 
   return (
-    <header style={{
+    <header className="hfc-nav" style={{
       position: 'sticky', top: 0, zIndex: 100,
       background: 'rgba(0,0,0,0.96)', backdropFilter: 'blur(10px)',
       borderBottom: '1px solid #1e1e1e',
       padding: '0 28px', height: 60,
-      display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+      display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12,
     }}>
-      {/* Logo */}
+      <style>{`
+        .hfc-nav-switch { display:flex; align-items:center; gap:8px; flex-wrap:nowrap; }
+        .hfc-nav-switch button { white-space:nowrap; }
+        @media (max-width:640px) {
+          .hfc-nav { padding:0 14px !important; }
+          .hfc-nav-text { display:none !important; }
+          .hfc-nav-switch { gap:6px; }
+          .hfc-nav-switch button { font-size:10px !important; padding:3px 9px !important; }
+        }
+      `}</style>
+
+      {/* Logo：手機版（640px 以下）只留圖示，點圖示回首頁 */}
       <div
         onClick={() => navigate('/')}
-        style={{ display: 'flex', alignItems: 'center', gap: 14, cursor: 'pointer' }}
+        style={{ display: 'flex', alignItems: 'center', gap: 14, cursor: 'pointer', flexShrink: 0 }}
       >
-        <div style={{
-          width: 32, height: 32, background: '#F5A623', borderRadius: 5,
-          display: 'flex', alignItems: 'center', justifyContent: 'center',
-          fontSize: 16, fontWeight: 800, color: '#000',
-          fontFamily: "'Barlow Condensed', sans-serif",
-        }}>S</div>
-        <div>
+        <img src="/brand-mark.png" alt="HAE FILM CUBE" width={40} height={40}
+          style={{ display: 'block', width: 40, height: 40 }} />
+        <div className="hfc-nav-text">
           <div style={{
-            fontFamily: "'Barlow Condensed', sans-serif",
+            fontFamily: "'Rubik', sans-serif",
             fontSize: 15, fontWeight: 700, color: '#FFFFFF',
             textTransform: 'uppercase', letterSpacing: '0.08em',
-          }}>Sokoban Film Lab</div>
+          }}>HAE FILM CUBE</div>
           <div style={{
             fontFamily: "'DM Mono', monospace",
             fontSize: 10, color: '#DEDEDE', letterSpacing: '0.1em',
@@ -57,7 +53,7 @@ export default function Navbar({ manualLabel }) {
 
       {/* Product switcher — shown on manual pages */}
       {!isHome && (
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+        <div className="hfc-nav-switch">
           {PRODUCTS.map(p => (
             <button
               key={p.path}
@@ -83,7 +79,7 @@ export default function Navbar({ manualLabel }) {
         <span style={{
           fontFamily: "'DM Mono', monospace", fontSize: 11, color: '#F5A623',
           border: '1px solid #3a2e18', background: '#1a1200',
-          padding: '3px 12px', borderRadius: 20, letterSpacing: '0.06em',
+          padding: '3px 12px', borderRadius: 20, letterSpacing: '0.06em', whiteSpace: 'nowrap',
         }}>User Manuals</span>
       )}
     </header>
