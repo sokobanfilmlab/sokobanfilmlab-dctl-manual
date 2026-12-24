@@ -37,7 +37,7 @@ const PRODUCTS = [
 // ── 購買入口 ─────────────────────────────────────────
 const BUY_LINKS = [
   { en: 'Taiwan',        zh: '台灣用戶', store: 'Portaly', href: 'https://portaly.cc/sokobanfilmlab' },
-  { en: 'International', zh: '國際用戶', store: 'Gumroad', href: 'https://haefilmcube.gumroad.com/l/omnivuebridge' },
+  { en: 'International', zh: '國際用戶', store: 'Gumroad', href: 'https://haefilmcube.gumroad.com/' },
 ]
 
 /* 頁尾月份：上線前確認 */
