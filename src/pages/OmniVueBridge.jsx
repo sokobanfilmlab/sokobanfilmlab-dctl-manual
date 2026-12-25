@@ -93,7 +93,7 @@ const UPDATE_LOG = [
 
 /* 購買入口（不放價格）。 */
 const BUY_LINKS = [
-  { en:"Taiwan", zh:"台灣用戶", store:"Portaly", href:"https://portaly.cc/sokobanfilmlab" },
+  { en:"Taiwan", zh:"台灣用戶", store:"Portaly", href:"https://portaly.cc/sokobanfilmlab/product/prVg6fMwnnhhYFA9J7gN" },
   { en:"International", zh:"國際用戶", store:"Gumroad", href:"https://haefilmcube.gumroad.com/l/omnivuebridge" },
 ];
 
