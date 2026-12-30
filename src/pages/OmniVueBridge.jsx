@@ -297,31 +297,32 @@ export default function OmniVueBridge() {
                 HAE FILM CUBE
               </div>
               <p style={{ fontSize:17, color:C.textMed, lineHeight:1.75, maxWidth:640, margin:"0 auto 12px" }}>
-                <strong style={{color:C.inline}}>OMNI VUE BRIDGE</strong> is a DCTL for sRGB and Rec.709 footage: clips from phones,
-                action cameras and drones, screen recordings, or material that has already been graded. Footage like this has its
-                range compressed in camera, leaving little room once a grade is applied.</p>
+                With RAW footage, exposure, white balance and other settings can be adjusted in the RAW panel before the grade. The RAW panel is not available for sRGB / Rec.709 footage such as phone, drone or AI-generated clips, and <strong style={{color:C.inline, whiteSpace:"nowrap"}}>OMNI VUE BRIDGE</strong> is designed to solve exactly that.</p>
               <p style={{ fontSize:17, color:C.textMed, lineHeight:1.75, maxWidth:640, margin:"0 auto 12px" }}>
-                With RAW footage, exposure, white balance and other settings can be adjusted in the RAW panel before the grade. The RAW panel
-                is not available for sRGB / Rec.709 footage, and the BRIDGE is designed to solve exactly that.</p>
-              <p style={{ fontSize:17, color:C.textMed, lineHeight:1.75, maxWidth:640, margin:"0 auto 12px" }}>
-                The BRIDGE reads the image and remaps it into a working image with more latitude, so highlights and shadows respond
-                more gently to the grade that follows. The controls cover exposure, white balance, contrast, how far the latitude
-                extends, colour and gamut protection, clip by clip. Highlights that are clipped in the original file remain clipped.</p>
+                The <strong style={{color:C.inline}}>BRIDGE</strong> remaps the image for more latitude. Its sliders then adjust exposure, contrast and colour, giving the grading nodes that follow more room to work. Put it on the first node, then grade as usual.</p>
+              <p style={{ fontSize:17, color:C.textMed, lineHeight:1.75, maxWidth:640, margin:"0 auto 24px" }}>
+                ⚠️ How far the image can be adjusted depends on the information held in the source footage. Areas blown out to white have no detail left to show.</p>
+              <p style={{ fontSize:15, color:C.textZh, lineHeight:1.85, maxWidth:600, margin:"0 auto 12px", ...zh,
+                wordBreak:"keep-all", overflowWrap:"anywhere" }}>
+                RAW 素材在調光前，可以先透過 RAW 面板調整曝光、白平衡等設定。但手機、空拍機、<span style={{ whiteSpace:"nowrap" }}>AI 生成</span>這類 sRGB／Rec.709 素材，無法使用 RAW 面板，<strong style={{color:C.inline, whiteSpace:"nowrap"}}>OMNI VUE BRIDGE</strong> 就是為了解決這件事而設計。</p>
+              <p style={{ fontSize:15, color:C.textZh, lineHeight:1.85, maxWidth:600, margin:"0 auto 12px", ...zh,
+                wordBreak:"keep-all", overflowWrap:"anywhere" }}>
+                <strong style={{color:C.inline}}>BRIDGE</strong> 會重新映射畫面，打開更多寬容度，再透過滑桿調整曝光、對比和色彩層次，讓後面的調光節點有更大的發揮空間。放在第一顆節點，接著開始創意調光。</p>
               <p style={{ fontSize:15, color:C.textZh, lineHeight:1.85, maxWidth:600, margin:"0 auto", ...zh,
                 wordBreak:"keep-all", overflowWrap:"anywhere" }}>
-                <strong style={{color:C.inline}}>OMNI VUE BRIDGE</strong> 是專為 sRGB／Rec.709 素材設計的 DCTL，適用手機、運動相機、空拍機、螢幕錄影，或已調過色的素材。這類素材的動態範圍在機內就被壓縮，接上調光後可調的空間有限。RAW 素材在調光前，可以先透過 RAW 面板調整曝光、白平衡等設定；sRGB／Rec.709 素材無法使用 RAW 面板，BRIDGE 就是為了解決這件事而設計。BRIDGE 讀取畫面後，重新映射為寬容度更大的工作畫面，讓高光與暗部在後續調光時反應更柔順。滑桿涵蓋曝光、白平衡、反差、寬容度延展幅度、色彩與色域邊界保護，可逐顆素材調整。原始檔案中已經切斷的高光，重新映射後依然是切斷的。</p>
+                ⚠️ 能調整的範圍，取決於原始素材保留的影像資訊。過曝成死白的區域，沒有細節可以呈現。</p>
             </div>
 
             <Card>
               <SubLabel en="Before / After" zh="前後對比" />
               <p style={P_EN}>
-                Drag the line to compare. <strong style={{color:C.textHi}}>Before</strong> is the original Rec.709 clip.
+                Drag the line to compare. <strong style={{color:C.textHi}}>Before</strong> is the original sRGB / Rec.709 clip.
                 {" "}<strong style={{color:C.textHi}}>After</strong> is the same frame with only the BRIDGE applied, all controls at default: no LUT, no further grading.</p>
               <p style={{ ...P_ZH, marginBottom:16 }}>
-                左右拖動分割線比較。<strong style={{color:C.textHi}}>Before</strong> 是原始 Rec.709 素材；<strong style={{color:C.textHi}}>After</strong> 是同一格畫面只套用 BRIDGE，所有滑桿皆為預設值，沒有套 LUT，也沒有其他調色。</p>
+                左右拖動分割線比較。<strong style={{color:C.textHi}}>Before</strong> 是原始 sRGB／Rec.709 素材；<strong style={{color:C.textHi}}>After</strong> 是同一格畫面只套用 BRIDGE，所有滑桿皆為預設值，沒有套 LUT，也沒有其他調色。</p>
 
               <BeforeAfter before={BA.before} after={BA.after} accent={C.accent} start={41} note={"Source clip: AI-generated\nProcessed with OVB 1.0 in Resolve"}
-                altBefore="Before: original Rec.709 frame 原始 Rec.709 畫面" altAfter="After: BRIDGE applied 套用 BRIDGE 後的畫面" />
+                altBefore="Before: original sRGB / Rec.709 frame 原始 sRGB／Rec.709 畫面" altAfter="After: BRIDGE applied 套用 BRIDGE 後的畫面" />
 
               <div style={{ display:"grid", gridTemplateColumns:"repeat(2, minmax(0, 1fr))", gap:12, marginTop:12 }}>
                 {[["Before", BA.paradeBefore], ["After", BA.paradeAfter]].map(([t, src]) => (
