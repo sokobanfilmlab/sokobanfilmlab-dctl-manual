@@ -222,6 +222,8 @@ export default function OmniVueBridge() {
         .ba-knob:focus-visible { outline:3px solid #FFFFFF; outline-offset:3px; }
         .hcard { transition:border-color 0.2s; }
         .hcard:hover { border-color:#333 !important; }
+        .trial-btn { transition:background 0.2s, color 0.2s; }
+        .trial-btn:hover, .trial-btn:focus-visible { background:#5B9CF5; color:#000 !important; }
         .buy-link { transition:border-color 0.2s, transform 0.2s, background 0.2s; text-decoration:none; }
         .buy-link:hover { transform:translateY(-3px); border-color:#5B9CF5 !important; background:#101010 !important; }
         .buy-link .buy-arrow { transition:transform 0.2s, background 0.2s, color 0.2s; }
@@ -321,7 +323,7 @@ export default function OmniVueBridge() {
               <p style={P_EN}>The trial includes every control of the full version, with an OMNI VUE BRIDGE TRIAL watermark on the image.</p>
               <p style={P_ZH}>體驗版包含正式版所有功能，畫面帶有 OMNI VUE BRIDGE TRIAL 浮水印。</p>
               {TRIAL_URL && (
-                <a href={TRIAL_URL} target="_blank" rel="noopener noreferrer"
+                <a href={TRIAL_URL} target="_blank" rel="noopener noreferrer" className="trial-btn"
                   style={{ display:"inline-block", marginTop:14, fontSize:14, lineHeight:1.5, fontWeight:500,
                     color:C.accent, border:`1px solid ${C.accent}`, padding:"5px 14px", borderRadius:4, textDecoration:"none" }}>
                   <span style={{ whiteSpace:"nowrap" }}>Download the Free Trial</span>｜<span style={{ whiteSpace:"nowrap" }}>下載免費體驗版 →</span></a>
