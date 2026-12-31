@@ -322,8 +322,8 @@ export default function OmniVueBridge() {
               <p style={P_ZH}>體驗版包含正式版所有功能，畫面帶有 OMNI VUE BRIDGE TRIAL 浮水印。</p>
               {TRIAL_URL && (
                 <a href={TRIAL_URL} target="_blank" rel="noopener noreferrer"
-                  style={{ display:"inline-block", marginTop:18, fontSize:18, lineHeight:1.5, fontWeight:700,
-                    color:"#000000", background:C.accent, padding:"11px 22px", borderRadius:6, textDecoration:"none" }}>
+                  style={{ display:"inline-block", marginTop:14, fontSize:14, lineHeight:1.5, fontWeight:500,
+                    color:C.accent, border:`1px solid ${C.accent}`, padding:"5px 14px", borderRadius:4, textDecoration:"none" }}>
                   <span style={{ whiteSpace:"nowrap" }}>Download the Free Trial</span>｜<span style={{ whiteSpace:"nowrap" }}>下載免費體驗版 →</span></a>
               )}
             </Card>
