@@ -498,7 +498,7 @@ export default function OmniVueBridge() {
             </div>
 
             <Card style={{ marginTop:8 }}>
-              <div style={{ fontFamily:"'DM Mono',monospace", fontSize:10, color:C.muted,
+              <div style={{ fontFamily:"'DM Mono',monospace", fontSize:14, fontWeight:500, color:C.muted,
                 letterSpacing:"0.14em", textTransform:"uppercase", marginBottom:16 }}>Node Chain Reference</div>
               <div style={{ display:"flex", alignItems:"center", flexWrap:"wrap", gap:4, rowGap:10 }}>
                 {[
@@ -508,12 +508,12 @@ export default function OmniVueBridge() {
                   null,
                   { label:"Grade",           sub:"調光",                     hi:false },
                 ].map((n,i) => n === null ? (
-                  <div key={i} style={{ color:"#3a3a3a", fontSize:16, padding:"0 4px" }}>→</div>
+                  <div key={i} style={{ color:"#BBBBBB", fontFamily:"'Rubik',sans-serif", fontWeight:700, fontSize:20, padding:"0 6px" }}>→</div>
                 ) : (
-                  <div key={i} style={{ background:n.hi?"#0a1426":C.surf2, border:`1px solid ${n.hi?C.accent:C.border2}`,
-                    borderRadius:5, padding:"8px 12px", textAlign:"center" }}>
-                    <div style={{ fontFamily:"'DM Mono',monospace", fontSize:11, color:n.hi?C.accent:C.textMed, whiteSpace:"nowrap" }}>{n.label}</div>
-                    <div style={{ fontSize:10, color:n.hi?"#4a78bf":C.muted, whiteSpace:"nowrap", marginTop:3, ...zh }}>{n.sub}</div>
+                  <div key={i} style={{ background:n.hi?"#0a1426":C.surf2, border:`1.5px solid ${n.hi?C.accent:"#444444"}`,
+                    borderRadius:5, padding:"14px 16px", textAlign:"center" }}>
+                    <div style={{ fontFamily:"'Rubik',sans-serif", fontWeight:700, fontSize:17, color:n.hi?C.accent:C.textHi, whiteSpace:"nowrap" }}>{n.label}</div>
+                    <div style={{ ...zh, fontSize:17, fontWeight:700, color:n.hi?"#A9CBFF":C.textMed, whiteSpace:"nowrap", marginTop:6 }}>{n.sub}</div>
                   </div>
                 ))}
               </div>
