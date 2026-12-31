@@ -184,8 +184,8 @@ export default function Home() {
         {/* Get the BRIDGE */}
         <div style={{ marginTop: 56 }}>
           <span style={{
-            display: 'inline-block', border: '1px solid #2a2a2a', color: '#555',
-            fontSize: 10, fontFamily: "'DM Mono',monospace", letterSpacing: '0.13em',
+            display: 'inline-block', border: '1px solid #2a2a2a', color: '#A8A8A8',
+            fontSize: 12, fontFamily: "'DM Mono',monospace", letterSpacing: '0.13em',
             padding: '2px 8px', borderRadius: 3, marginBottom: 14,
           }}>GET THE BRIDGE</span>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(260px,1fr))', gap: 14 }}>

@@ -357,7 +357,7 @@ export default function OmniVueBridge() {
               <p style={{ fontSize:13, color:"#9A9A9A", lineHeight:1.7, marginTop:14, ...zh }}>
                 Sample footage is AI-generated; the processing shown is the actual output of the BRIDGE.<br />
                 示範素材為 AI 生成；畫面處理為 BRIDGE 的實際結果。</p>
-              <p style={{ fontSize:15, marginTop:14, ...zh }}>
+              <p style={{ fontSize:18, marginTop:14, ...zh }}>
                 <a href={DEMO_URL} target="_blank" rel="noopener noreferrer" style={{ color:C.accent, fontWeight:700, textDecoration:"none" }}>
                   ▶ Watch the demo｜<span style={{ whiteSpace:"nowrap" }}>觀看效果示範</span></a></p>
             </Card>
