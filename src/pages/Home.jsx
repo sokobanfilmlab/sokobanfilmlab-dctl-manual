@@ -99,7 +99,7 @@ export default function Home() {
           <p style={{ fontSize: 16, color: C.textMed, lineHeight: 1.75, maxWidth: 560 }}>
             Select a product below to view its full user manual, installation guide and parameter reference.
           </p>
-          <p style={{ fontSize: 14, color: C.textZh, lineHeight: 1.85, maxWidth: 520, marginTop: 6, fontFamily: "'Rubik','Noto Sans TC',sans-serif" }}>
+          <p style={{ fontSize: 16, color: C.textZh, lineHeight: 1.85, maxWidth: 520, marginTop: 6, fontFamily: "'Rubik','Noto Sans TC',sans-serif" }}>
             選擇下方產品，查看完整使用說明、安裝指南與參數說明。
           </p>
         </div>
@@ -155,7 +155,7 @@ export default function Home() {
               </div>
 
               <p style={{ fontSize: 15, color: C.textMed, lineHeight: 1.75, marginBottom: 6 }}>{p.desc}</p>
-              <p style={{ fontSize: 13, color: C.textZh, lineHeight: 1.85, marginBottom: 18, fontFamily: "'Rubik','Noto Sans TC',sans-serif" }}>{p.zh}</p>
+              <p style={{ fontSize: 15, color: C.textZh, lineHeight: 1.85, marginBottom: 18, fontFamily: "'Rubik','Noto Sans TC',sans-serif" }}>{p.zh}</p>
 
               <div style={{ display: 'flex', alignItems: 'center', borderTop: '1px solid #1e1e1e', paddingTop: 14 }}>
                 <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
@@ -210,7 +210,7 @@ export default function Home() {
                       fontFamily: "'Rubik',sans-serif", fontSize: 17, fontWeight: 700,
                       color: C.textHi, letterSpacing: '0.02em',
                     }}>{b.en}</span>
-                    <span style={{ fontFamily: "'Rubik','Noto Sans TC',sans-serif", fontSize: 14, color: C.textZh }}>｜{b.zh}</span>
+                    <span style={{ fontFamily: "'Rubik','Noto Sans TC',sans-serif", fontSize: 16, color: C.textZh }}>｜{b.zh}</span>
                   </div>
                   <div style={{ fontFamily: "'DM Mono',monospace", fontSize: 11, color: '#5B9CF5', letterSpacing: '0.1em' }}>
                     {b.store}

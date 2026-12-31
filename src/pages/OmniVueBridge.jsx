@@ -127,7 +127,7 @@ function SubLabel({ en, zh, big }) {
       borderBottom:"1px solid #2a2a2a", paddingBottom:big?10:8, marginBottom:20,
       display:"flex", gap:14, alignItems:"baseline" }}>
       <span>{en}</span>
-      {zh && <span style={{ fontFamily:"'Rubik','Noto Sans TC',sans-serif", fontWeight:400, fontSize:big?15:14,
+      {zh && <span style={{ fontFamily:"'Rubik','Noto Sans TC',sans-serif", fontWeight:400, fontSize:big?17:16,
         color:C.textZh, letterSpacing:0, textTransform:"none" }}>{zh}</span>}
     </div>
   );
@@ -156,7 +156,7 @@ function StepRow({ num, en, zh, accentColor }) {
       <StepCircle n={num} color={accentColor||C.accent} />
       <div>
         <div style={{ fontSize:16, color:C.textMed, lineHeight:1.65 }}>{en}</div>
-        <div style={{ fontSize:15, color:C.textZh, marginTop:5, fontFamily:"'Rubik','Noto Sans TC',sans-serif", lineHeight:1.65 }}>{zh}</div>
+        <div style={{ fontSize:16, color:C.textZh, marginTop:5, fontFamily:"'Rubik','Noto Sans TC',sans-serif", lineHeight:1.65 }}>{zh}</div>
       </div>
     </div>
   );
@@ -196,7 +196,7 @@ export default function OmniVueBridge() {
   const go = id => { document.getElementById(id)?.scrollIntoView({ behavior:"smooth" }); setMob(false); };
   const zh = { fontFamily:"'Rubik','Noto Sans TC',sans-serif" };
   const P_EN = { fontSize:16, color:C.textMed, lineHeight:1.75, marginBottom:8 };
-  const P_ZH = { fontSize:14, color:C.textZh, lineHeight:1.85, ...zh };
+  const P_ZH = { fontSize:16, color:C.textZh, lineHeight:1.85, ...zh };
 
   return (
     <div style={{ background:C.bg, minHeight:"100vh", color:C.textMed, fontFamily:"'Rubik','Noto Sans TC',sans-serif" }}>
@@ -244,7 +244,7 @@ export default function OmniVueBridge() {
                   letterSpacing:"0.14em", marginBottom:3 }}>{n.tag}</div>}
                 <div style={{ fontSize:15, fontWeight:700,
                   color:active===n.id?C.accent:C.textMed }}>{n.en}</div>
-                <div style={{ fontSize:14, color:active===n.id?C.textHi:"#BDBDBD", marginTop:2 }}>{n.zh}</div>
+                <div style={{ fontSize:15, color:active===n.id?C.textHi:"#BDBDBD", marginTop:2 }}>{n.zh}</div>
               </div>
             </button>
           ))}
@@ -268,7 +268,7 @@ export default function OmniVueBridge() {
                   letterSpacing:"0.14em", marginBottom:3 }}>{n.tag}</div>}
                 <div style={{ fontSize:15, fontWeight:700,
                   color:active===n.id?C.accent:C.textMed }}>{n.en}</div>
-                <div style={{ fontSize:14, color:active===n.id?C.textHi:"#BDBDBD", marginTop:2 }}>{n.zh}</div>
+                <div style={{ fontSize:15, color:active===n.id?C.textHi:"#BDBDBD", marginTop:2 }}>{n.zh}</div>
               </div>
             </button>
           ))}
@@ -304,13 +304,13 @@ export default function OmniVueBridge() {
                 The <strong style={{color:C.inline}}>BRIDGE</strong> remaps the image for more latitude. Its sliders then adjust exposure, contrast and colour, giving the grading nodes that follow more room to work. Put it on the first node, then grade as usual.</p>
               <p style={{ fontSize:17, color:C.textMed, lineHeight:1.75, maxWidth:640, margin:"0 auto 24px" }}>
                 ⚠️ How far the image can be adjusted depends on the information held in the source footage. Areas blown out to white have no detail left to show.</p>
-              <p style={{ fontSize:15, color:C.textZh, lineHeight:1.85, maxWidth:600, margin:"0 auto 12px", ...zh,
+              <p style={{ fontSize:17, color:C.textZh, lineHeight:1.85, maxWidth:640, margin:"0 auto 12px", ...zh,
                 wordBreak:"keep-all", overflowWrap:"anywhere" }}>
                 RAW 素材在調光前，可以先透過 RAW 面板調整曝光、白平衡等設定。但手機、空拍機、<span style={{ whiteSpace:"nowrap" }}>AI 生成</span>這類 sRGB／Rec.709 素材，無法使用 RAW 面板，<strong style={{color:C.inline, whiteSpace:"nowrap"}}>OMNI VUE BRIDGE</strong> 就是為了解決這件事而設計。</p>
-              <p style={{ fontSize:15, color:C.textZh, lineHeight:1.85, maxWidth:600, margin:"0 auto 12px", ...zh,
+              <p style={{ fontSize:17, color:C.textZh, lineHeight:1.85, maxWidth:640, margin:"0 auto 12px", ...zh,
                 wordBreak:"keep-all", overflowWrap:"anywhere" }}>
                 <strong style={{color:C.inline}}>BRIDGE</strong> 會重新映射畫面，打開更多寬容度，再透過滑桿調整曝光、對比和色彩層次，讓後面的調光節點有更大的發揮空間。放在第一顆節點，接著開始創意調光。</p>
-              <p style={{ fontSize:15, color:C.textZh, lineHeight:1.85, maxWidth:600, margin:"0 auto", ...zh,
+              <p style={{ fontSize:17, color:C.textZh, lineHeight:1.85, maxWidth:640, margin:"0 auto", ...zh,
                 wordBreak:"keep-all", overflowWrap:"anywhere" }}>
                 ⚠️ 能調整的範圍，取決於原始素材保留的影像資訊。過曝成死白的區域，沒有細節可以呈現。</p>
             </div>
@@ -356,7 +356,7 @@ export default function OmniVueBridge() {
                 and the blacks have lifted slightly, which leaves room for the grade that follows.</p>
               <p style={P_ZH}>
                 <strong style={{color:C.inline}}>BRIDGE 重新映射畫面，打開寬容度。</strong>從示波器可以看到，最亮的區域從頂端降了下來，黑位也略為抬起，留出後續調光的空間。</p>
-              <p style={{ fontSize:13, color:"#9A9A9A", lineHeight:1.7, marginTop:14, ...zh }}>
+              <p style={{ fontSize:15, color:"#9A9A9A", lineHeight:1.7, marginTop:14, ...zh }}>
                 Sample footage is AI-generated; the processing shown is the actual output of the BRIDGE.<br />
                 示範素材為 AI 生成；畫面處理為 BRIDGE 的實際結果。</p>
               <p style={{ fontSize:18, marginTop:14, ...zh }}>
@@ -460,7 +460,7 @@ export default function OmniVueBridge() {
                       <div>
                         <div style={{ fontFamily:"'Rubik',sans-serif", fontSize:18, fontWeight:700,
                           color:C.textHi, textTransform:"uppercase", letterSpacing:"0.06em", lineHeight:1.2 }}>{p.label}</div>
-                        <div style={{ fontSize:14, color:C.textZh, ...zh }}>｜{p.zh}</div>
+                        <div style={{ fontSize:16, color:C.textZh, ...zh }}>｜{p.zh}</div>
                       </div>
                     </div>
                     <span style={{ fontFamily:"'DM Mono',monospace", fontSize:12, color:p.accentL,
@@ -468,7 +468,7 @@ export default function OmniVueBridge() {
                       padding:"4px 12px", borderRadius:3, letterSpacing:"0.06em", whiteSpace:"nowrap" }}>{p.range}</span>
                   </div>
                   <p style={{ fontSize:16, color:C.textMed, lineHeight:1.72, marginBottom:7 }}>{p.en}</p>
-                  <p style={{ fontSize:14, color:C.textZh, lineHeight:1.8, ...zh }}>{p.zh_desc}</p>
+                  <p style={{ fontSize:16, color:C.textZh, lineHeight:1.8, ...zh }}>{p.zh_desc}</p>
                 </Card>
               ))}
             </div>
@@ -496,10 +496,10 @@ export default function OmniVueBridge() {
                     <div style={{ display:"flex", alignItems:"baseline", flexWrap:"wrap", gap:10, marginBottom:12 }}>
                       <span style={{ fontFamily:"'Rubik',sans-serif", fontSize:17, fontWeight:700,
                         color:s.color, textTransform:"uppercase", letterSpacing:"0.07em" }}>{s.title}</span>
-                      <span style={{ fontSize:14, color:C.textZh, ...zh }}>｜{s.zh_title}</span>
+                      <span style={{ fontSize:16, color:C.textZh, ...zh }}>｜{s.zh_title}</span>
                     </div>
                     <p style={{ fontSize:16, color:C.textMed, lineHeight:1.75, marginBottom:9 }}>{s.en}</p>
-                    <p style={{ fontSize:14, color:C.textZh, lineHeight:1.85, ...zh }}>{s.zh}</p>
+                    <p style={{ fontSize:16, color:C.textZh, lineHeight:1.85, ...zh }}>{s.zh}</p>
                   </div>
                 </div>
               </Card>
@@ -544,14 +544,14 @@ export default function OmniVueBridge() {
               fontFamily:"'DM Mono',monospace", letterSpacing:"0.13em", padding:"2px 8px", borderRadius:3, marginBottom:11 }}>CHANGELOG</span>
             <div style={{ fontFamily:"'Rubik',sans-serif", fontSize:"clamp(22px,3.5vw,38px)", fontWeight:900, color:"#00B2A9",
               textTransform:"uppercase", letterSpacing:"0.03em", lineHeight:1.05, marginBottom:4 }}>Update Log</div>
-            <div style={{ fontSize:15, color:"#DEDEDE", marginBottom:22, ...zh }}>更新日誌</div>
+            <div style={{ fontSize:17, color:"#DEDEDE", marginBottom:22, ...zh }}>更新日誌</div>
             {UPDATE_LOG.map(u => (
               <Card key={u.ver} accentLeft={u.c}>
                 <div style={{ display:"flex", alignItems:"center", flexWrap:"wrap", gap:10, marginBottom:12 }}>
                   <span style={{ fontFamily:"'DM Mono',monospace", fontSize:12, color:u.c, border:`1px solid ${u.c}44`,
                     background:`${u.c}11`, padding:"4px 12px", borderRadius:3, letterSpacing:"0.1em", whiteSpace:"nowrap" }}>{u.ver}</span>
                   <span style={{ fontFamily:"'Rubik',sans-serif", fontSize:17, fontWeight:700, color:C.textHi, letterSpacing:"0.02em" }}>{u.en_title}</span>
-                  <span style={{ fontSize:14, color:C.textZh, ...zh }}>｜{u.zh_title}</span>
+                  <span style={{ fontSize:16, color:C.textZh, ...zh }}>｜{u.zh_title}</span>
                 </div>
                 {u.en.map((t,i) => (
                   <div key={"en"+i} style={{ display:"flex", gap:8, fontSize:15, color:C.textMed, lineHeight:1.75, marginBottom:4 }}>
@@ -559,7 +559,7 @@ export default function OmniVueBridge() {
                 ))}
                 <div style={{ height:8 }} />
                 {u.zh.map((t,i) => (
-                  <div key={"zh"+i} style={{ display:"flex", gap:8, fontSize:14, color:C.textZh, lineHeight:1.85, marginBottom:2, ...zh }}>
+                  <div key={"zh"+i} style={{ display:"flex", gap:8, fontSize:15, color:C.textZh, lineHeight:1.85, marginBottom:2, ...zh }}>
                     <span style={{ color:u.c, flexShrink:0 }}>•</span><span>{t}</span></div>
                 ))}
               </Card>
@@ -578,7 +578,7 @@ export default function OmniVueBridge() {
                   <div style={{ flex:1, minWidth:0 }}>
                     <div style={{ display:"flex", alignItems:"baseline", flexWrap:"wrap", gap:2, marginBottom:6 }}>
                       <span style={{ fontFamily:"'Rubik',sans-serif", fontSize:17, fontWeight:700, color:C.textHi, letterSpacing:"0.02em" }}>{b.en}</span>
-                      <span style={{ fontSize:14, color:C.textZh, ...zh }}>｜{b.zh}</span>
+                      <span style={{ fontSize:16, color:C.textZh, ...zh }}>｜{b.zh}</span>
                     </div>
                     <div style={{ fontFamily:"'DM Mono',monospace", fontSize:11, color:C.accent, letterSpacing:"0.1em" }}>{b.store}</div>
                   </div>
