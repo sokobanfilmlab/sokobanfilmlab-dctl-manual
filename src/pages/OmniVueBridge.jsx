@@ -43,11 +43,11 @@ const C = {
 
 const NAV = [
   { id:"intro", tag:"",       en:"Overview",        zh:"總覽" },
+  ...(TRIAL_URL ? [{ id:"trial", tag:"", en:"Free Trial", zh:"免費體驗版" }] : []), /* 只在網頁版；PDF 重出時由 make.py 拿掉 */
   { id:"part1", tag:"PART 1", en:"Technical Setup", zh:"技術設定與需求" },
   { id:"part2", tag:"PART 2", en:"Installation",    zh:"安裝指南" },
   { id:"part3", tag:"PART 3", en:"Parameters",      zh:"介面工具說明" },
   { id:"part4", tag:"PART 4", en:"Workflow",        zh:"建議調色工作流程" },
-  ...(TRIAL_URL ? [{ id:"trial", tag:"", en:"Free Trial", zh:"免費體驗版" }] : []), /* 只在網頁版；PDF 重出時由 make.py 拿掉 */
 ];
 
 /* 參數卡配色（Ariel 261221）：曝光類一組橘黃漸層、色調類一組桃紅漸層 */
@@ -103,7 +103,7 @@ function Rule() {
 }
 function PartTag({ children }) {
   return (
-    <span style={{ display:"inline-block", border:"1px solid #2a2a2a", color:"#666", fontSize:11,
+    <span style={{ display:"inline-block", border:"1px solid #2a2a2a", color:"#A8A8A8", fontSize:12,
       fontFamily:"'DM Mono',monospace", letterSpacing:"0.14em", padding:"2px 10px", borderRadius:3, marginBottom:14 }}>
       {children}
     </span>
@@ -313,6 +313,22 @@ export default function OmniVueBridge() {
                 ⚠️ 能調整的範圍，取決於原始素材保留的影像資訊。過曝成死白的區域，沒有細節可以呈現。</p>
             </div>
 
+          {/* Free Trial */}
+          <div id="trial" style={{ scrollMarginTop:64, margin:"32px 0" }}>
+            <span style={{ display:"inline-block", border:"1px solid #2a2a2a", color:"#A8A8A8", fontSize:12,
+              fontFamily:"'DM Mono',monospace", letterSpacing:"0.13em", padding:"2px 8px", borderRadius:3, marginBottom:11 }}>FREE TRIAL</span>
+            <Card accentLeft={C.accent}>
+              <p style={P_EN}>The trial includes every control of the full version, with an OMNI VUE BRIDGE TRIAL watermark on the image.</p>
+              <p style={P_ZH}>體驗版包含正式版所有功能，畫面帶有 OMNI VUE BRIDGE TRIAL 浮水印。</p>
+              {TRIAL_URL && (
+                <a href={TRIAL_URL} target="_blank" rel="noopener noreferrer"
+                  style={{ display:"inline-block", marginTop:18, fontSize:18, lineHeight:1.5, fontWeight:700,
+                    color:"#000000", background:C.accent, padding:"11px 22px", borderRadius:6, textDecoration:"none" }}>
+                  <span style={{ whiteSpace:"nowrap" }}>Download the Free Trial</span>｜<span style={{ whiteSpace:"nowrap" }}>下載免費體驗版 →</span></a>
+              )}
+            </Card>
+          </div>
+
             <Card>
               <SubLabel en="Before / After" zh="前後對比" />
               <p style={P_EN}>
@@ -520,25 +536,9 @@ export default function OmniVueBridge() {
             </Card>
           </section>
 
-          {/* Free Trial */}
-          <section id="trial" style={{ marginBottom:56 }}>
-            <span style={{ display:"inline-block", border:"1px solid #2a2a2a", color:"#555", fontSize:10,
-              fontFamily:"'DM Mono',monospace", letterSpacing:"0.13em", padding:"2px 8px", borderRadius:3, marginBottom:11 }}>FREE TRIAL</span>
-            <Card accentLeft={C.teal}>
-              <p style={P_EN}>The trial includes every control of the full version, with an OMNI VUE BRIDGE TRIAL watermark on the image.</p>
-              <p style={P_ZH}>體驗版包含正式版所有功能，畫面帶有 OMNI VUE BRIDGE TRIAL 浮水印。</p>
-              {TRIAL_URL && (
-                <a href={TRIAL_URL} target="_blank" rel="noopener noreferrer"
-                  style={{ display:"inline-block", marginTop:14, fontFamily:"'DM Mono',monospace", fontSize:12,
-                    color:C.teal, border:`1px solid ${C.teal}66`, padding:"6px 14px", borderRadius:3, textDecoration:"none" }}>
-                  Download the Free Trial｜下載免費體驗版 →</a>
-              )}
-            </Card>
-          </section>
-
           {/* Update Log */}
           <section style={{ marginBottom:56 }}>
-            <span style={{ display:"inline-block", border:"1px solid #2a2a2a", color:"#555", fontSize:10,
+            <span style={{ display:"inline-block", border:"1px solid #2a2a2a", color:"#A8A8A8", fontSize:12,
               fontFamily:"'DM Mono',monospace", letterSpacing:"0.13em", padding:"2px 8px", borderRadius:3, marginBottom:11 }}>CHANGELOG</span>
             <div style={{ fontFamily:"'Rubik',sans-serif", fontSize:"clamp(22px,3.5vw,38px)", fontWeight:900, color:"#00B2A9",
               textTransform:"uppercase", letterSpacing:"0.03em", lineHeight:1.05, marginBottom:4 }}>Update Log</div>
@@ -566,7 +566,7 @@ export default function OmniVueBridge() {
 
           {/* Get the BRIDGE */}
           <section style={{ marginBottom:56 }}>
-            <span style={{ display:"inline-block", border:"1px solid #2a2a2a", color:"#555", fontSize:10,
+            <span style={{ display:"inline-block", border:"1px solid #2a2a2a", color:"#A8A8A8", fontSize:12,
               fontFamily:"'DM Mono',monospace", letterSpacing:"0.13em", padding:"2px 8px", borderRadius:3, marginBottom:14 }}>GET THE BRIDGE</span>
             <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fit,minmax(260px,1fr))", gap:14 }}>
               {BUY_LINKS.map(b => (
